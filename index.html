@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Deine Musiksammlung mit Tidal-Integration">
-    <meta name="theme-color" content="#d4845f">
+    <meta name="theme-color" content="#161513">
     <title>Record Shelf</title>
     <!-- Record Shelf, eine Datei für GitHub Pages. Versionen und Änderungen: README.md -->
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
 :root {
-            --bg-primary: #1f2128;
-            --bg-secondary: #2a2d3a;
-            --bg-card: #363944;
-            --bg-card-hover: #3f4350;
-            --text-primary: #ffffff;
-            --text-secondary: #9ca3bf;
+            --bg-primary: #161513;
+            --bg-secondary: #1c1a18;
+            --bg-card: #262421;
+            --bg-card-hover: #2f2c29;
+            --text-primary: #efe9de;
+            --text-secondary: #aaa398;
+            --text-muted: #8a847a;
             --accent: #d4845f;
             --accent-dark: #c07653;
-            --border: #3a3f5f;
+            --border: rgba(239, 233, 222, 0.08);
+            --border-strong: rgba(239, 233, 222, 0.16);
             --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
             --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.3);
         }
@@ -40,7 +42,7 @@
         #app {
             max-width: 1400px;
             margin: 0 auto;
-            padding: 30px 20px;
+            padding: 32px 20px;
         }
 
         h1 {
@@ -65,7 +67,7 @@
         .upload-cards-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 30px;
+            gap: 32px;
             padding: 40px 20px;
             max-width: 1200px;
             margin: 0 auto;
@@ -82,26 +84,27 @@
         .upload-card {
             background: var(--bg-secondary);
             border-radius: 20px;
-            padding: 30px;
+            padding: 32px;
             border: 1px solid var(--border);
-            transition: all 0.3s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
         }
 
         .upload-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--border-strong);
         }
 
         .upload-card-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
-        .upload-card-icon {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            opacity: 0.8;
+        .upload-card-icon,
+        .upload-icon,
+        .backup-icon {
+            display: flex;
+            justify-content: center;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
         }
 
         .upload-card h2 {
@@ -118,41 +121,34 @@
 
         .backup-restore-area {
             text-align: center;
-            padding: 30px 20px;
-        }
-
-        .backup-icon {
-            font-size: 4rem;
-            opacity: 0.5;
-            margin-bottom: 20px;
+            padding: 32px 20px;
         }
 
         .backup-restore-btn {
-            background: linear-gradient(135deg, rgba(100, 150, 255, 0.2), rgba(100, 150, 255, 0.1));
-            color: rgba(100, 150, 255, 1);
-            border: 2px solid rgba(100, 150, 255, 0.3);
-            padding: 16px 36px;
-            font-size: 1.05rem;
-            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 500;
             border-radius: 12px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(100, 150, 255, 0.1);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
         }
 
         .backup-restore-btn:hover {
-            background: linear-gradient(135deg, rgba(100, 150, 255, 0.3), rgba(100, 150, 255, 0.2));
-            border-color: rgba(100, 150, 255, 0.5);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(100, 150, 255, 0.2);
+            background: var(--bg-card-hover);
         }
 
         .upload-area {
             background: var(--bg-card);
             border: 2px dashed var(--border);
             border-radius: 16px;
-            padding: 40px 30px;
-            transition: all 0.3s ease;
+            padding: 40px 32px;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
             cursor: pointer;
             margin-bottom: 20px;
         }
@@ -163,16 +159,11 @@
             transform: scale(1.02);
         }
 
-        .upload-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            opacity: 0.5;
-        }
 
         .upload-text {
             font-size: 1.1rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .upload-hint {
@@ -182,21 +173,21 @@
         }
 
         .upload-btn {
+            white-space: nowrap;
             background: var(--accent);
             color: var(--bg-primary);
             border: none;
-            padding: 14px 32px;
+            padding: 16px 32px;
             font-size: 1rem;
             font-weight: 600;
             border-radius: 12px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
             box-shadow: var(--shadow);
         }
 
         .upload-btn:hover {
             background: var(--accent-dark);
-            transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
         }
 
@@ -227,7 +218,7 @@
             font-size: 0.9rem;
             line-height: 1.8;
             color: var(--accent);
-            margin: 10px 0;
+            margin: 12px 0;
         }
 
         .csv-example p {
@@ -273,13 +264,13 @@
         /* Button Container */
         .button-container {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
             display: flex;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
             align-items: center;
             flex-wrap: nowrap;
-            padding: 0 10px;
+            padding: 0 12px;
         }
 
         @media (max-width: 768px) {
@@ -297,21 +288,23 @@
 
         /* Reset Button */
         .reset-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             background: var(--bg-secondary);
             color: var(--text-primary);
             border: 1px solid var(--border);
-            padding: 14px 32px;
+            padding: 16px 32px;
             font-size: 1rem;
             font-weight: 600;
             border-radius: 12px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
         }
 
         .reset-btn:hover {
             background: var(--bg-card);
             border-color: var(--accent);
-            transform: translateY(-2px);
         }
 
         /* Dropdown Menu for Backup */
@@ -324,12 +317,12 @@
             background: var(--bg-secondary);
             color: var(--text-primary);
             border: 1px solid var(--border);
-            padding: 14px 32px;
+            padding: 16px 32px;
             font-size: 1rem;
             font-weight: 600;
             border-radius: 12px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -338,16 +331,14 @@
         .backup-dropdown-btn:hover {
             background: var(--bg-card);
             border-color: var(--accent);
-            transform: translateY(-2px);
         }
 
         .dropdown-arrow {
-            font-size: 0.8rem;
-            transition: transform 0.2s ease;
+            display: flex;
+            color: var(--text-secondary);
         }
 
         .backup-dropdown-btn:hover .dropdown-arrow {
-            transform: translateY(2px);
         }
 
         .backup-dropdown-menu {
@@ -362,7 +353,7 @@
             opacity: 0;
             visibility: hidden;
             transform: translate(-50%, -10px);
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
             z-index: 1000;
             overflow: hidden;
         }
@@ -397,8 +388,8 @@
         }
 
         .menu-icon {
-            font-size: 1.5rem;
-            opacity: 0.8;
+            display: flex;
+            color: var(--text-secondary);
         }
 
         .menu-title {
@@ -438,19 +429,19 @@
             font-family: 'Inter', sans-serif;
             font-weight: 600;
             font-size: 2rem;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .settings-section {
             background: var(--bg-secondary);
             border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 30px;
+            padding: 32px;
+            margin-bottom: 32px;
         }
 
         .settings-section h2 {
             font-size: 1.3rem;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .settings-section p {
@@ -475,7 +466,7 @@
             gap: 16px;
             cursor: move;
             user-select: none;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
         }
 
         .category-item:hover {
@@ -488,8 +479,8 @@
         }
 
         .drag-handle {
-            font-size: 1.5rem;
-            color: var(--text-secondary);
+            display: flex;
+            color: var(--text-muted);
             cursor: grab;
         }
 
@@ -501,7 +492,7 @@
             flex: 1;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             font-size: 1.1rem;
             font-weight: 500;
         }
@@ -516,7 +507,7 @@
         }
 
         .settings-select {
-            padding: 10px;
+            padding: 12px;
             font-size: 1rem;
             background: var(--bg-card);
             color: var(--text-primary);
@@ -532,12 +523,12 @@
         }
 
         .settings-actions button {
-            padding: 14px 32px;
+            padding: 16px 32px;
             font-size: 1rem;
             font-weight: 600;
             border-radius: 12px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
             border: none;
         }
 
@@ -548,10 +539,13 @@
 
         .btn-primary:hover {
             background: var(--accent-dark);
-            transform: translateY(-2px);
         }
 
         .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             background: var(--bg-secondary);
             color: var(--text-primary);
             border: 1px solid var(--border);
@@ -584,20 +578,22 @@
         .random-albums-container {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 16px;
             margin: 0 auto;
             max-width: 600px;
-            padding: 0 20px;
         }
 
         .random-album-item {
-            flex: 0 0 calc(33.333% - 8px);
+            flex: 1 1 0;
+            min-width: 0;
             cursor: pointer;
-            transition: transform 0.2s ease;
         }
 
-        .random-album-item:hover {
-            transform: translateY(-4px);
+        /* A cover that no longer loads stays an empty square instead of showing its alt text */
+        .random-album-cover,
+        .album-cover {
+            color: transparent;
+            background: var(--bg-card);
         }
 
         .random-album-cover {
@@ -605,11 +601,16 @@
             aspect-ratio: 1;
             object-fit: cover;
             border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            transition: filter 0.15s ease;
+        }
+
+        .random-album-item:hover .random-album-cover {
+            filter: brightness(1.08);
         }
 
         .random-album-title {
-            margin-top: 6px;
+            margin-top: 8px;
             font-size: 0.8rem;
             font-weight: 500;
             text-align: center;
@@ -619,7 +620,7 @@
         }
 
         .random-album-artist {
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             color: var(--text-secondary);
             text-align: center;
             overflow: hidden;
@@ -629,22 +630,7 @@
 
         @media (max-width: 768px) {
             .random-albums-container {
-                gap: 10px;
-                padding: 0 16px;
-            }
-
-            .random-album-item {
-                flex: 1 1 0;
-                min-width: 0;
-            }
-
-            .random-album-title {
-                font-size: 0.7rem;
-                margin-top: 4px;
-            }
-
-            .random-album-artist {
-                font-size: 0.65rem;
+                gap: 12px;
             }
         }
 
@@ -655,53 +641,31 @@
         }
 
         .random-hero {
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
             max-width: 640px;
-            margin: 10px auto 36px;
-            padding: 28px 0 20px;
-            border-radius: 20px;
-        }
-
-        .random-hero::before {
-            content: '';
-            position: absolute;
-            inset: -40px;
-            background: var(--hero-bg) center / cover;
-            filter: blur(40px) saturate(1.4);
-            opacity: 0.5;
-            z-index: -2;
-        }
-
-        .random-hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(31, 33, 40, 0.1), var(--bg-primary));
-            z-index: -1;
+            margin: 8px auto 32px;
         }
 
         /* Main Category Sections */
         .main-category-section {
             background: var(--bg-secondary);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 18px;
-            margin-bottom: 14px;
-            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            scroll-margin-top: 64px;
         }
 
         .main-category-header {
-            padding: 14px 16px;
+            padding: 12px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
+            cursor: pointer;
             user-select: none;
         }
 
         .main-category-content {
-            padding: 0 12px 12px;
+            padding: 4px 12px 12px;
         }
 
         .category-heading {
@@ -713,87 +677,69 @@
         }
 
         .category-badge {
-            color: #fff;
+            color: var(--text-primary);
             flex: 0 0 auto;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
-        }
-
-        .main-category-header .shuffle-btn {
-            background: var(--bg-card);
         }
 
         .main-category-title {
             font-family: 'Inter', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.125rem;
             font-weight: 600;
-            letter-spacing: -0.01em;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .main-category-count {
-            background: transparent;
-            padding: 4px 10px;
+        .main-category-count,
+        .genre-count {
+            flex: 0 0 auto;
+            padding: 2px 8px;
             border-radius: 12px;
             font-size: 0.75rem;
             font-weight: 500;
+            font-variant-numeric: tabular-nums;
             color: var(--text-secondary);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--border-strong);
+            white-space: nowrap;
+        }
+
+        .shuffle-btn,
+        .genre-shuffle-btn {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
         }
 
         .shuffle-btn {
-            background: var(--bg-secondary);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-            font-size: 1.2rem;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .shuffle-btn:hover {
+            width: 36px;
+            height: 36px;
             background: var(--bg-card);
-            transform: rotate(180deg);
-        }
-
-        .shuffle-btn:active {
-            transform: rotate(180deg) scale(0.95);
+            border: 1px solid var(--border);
         }
 
         .genre-shuffle-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: white;
-            font-size: 1rem;
             width: 32px;
             height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0.7;
+            background: transparent;
+            border: 1px solid var(--border-strong);
         }
 
+        .shuffle-btn:hover,
         .genre-shuffle-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: rotate(180deg);
-            opacity: 1;
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .genre-shuffle-btn:active {
-            transform: rotate(180deg) scale(0.95);
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
         }
 
         /* Category bar (sticky) */
@@ -805,10 +751,10 @@
             gap: 8px;
             overflow-x: auto;
             scrollbar-width: none;
-            padding: 10px 0;
+            padding: 12px 0;
             margin-bottom: 8px;
             background: var(--bg-primary);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid var(--border);
         }
 
         .category-nav::-webkit-scrollbar {
@@ -818,16 +764,17 @@
         .category-nav button {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             flex: 0 0 auto;
             font-family: 'Inter', sans-serif;
             font-size: 0.85rem;
             color: var(--text-secondary);
             background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 999px;
-            padding: 6px 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            padding: 8px 12px;
             cursor: pointer;
+            transition: color 0.15s ease, border-color 0.15s ease;
         }
 
         .category-nav button:hover {
@@ -835,19 +782,15 @@
             border-color: var(--accent);
         }
 
-        .main-category-section {
-            scroll-margin-top: 64px;
-        }
-
-        .main-category-header {
-            cursor: pointer;
-        }
-
         .collapse-icon {
-            display: inline-block;
-            font-size: 0.8rem;
+            display: inline-flex;
             color: var(--text-secondary);
-            transition: transform 0.2s ease;
+            transition: transform 0.15s ease;
+        }
+
+        .ui-icon {
+            flex: 0 0 auto;
+            display: block;
         }
 
         .collapsed > .main-category-header .collapse-icon,
@@ -860,57 +803,60 @@
             display: none;
         }
 
-        /* Genre shelves */
+        /* Genre shelves look like divider cards in a record bin: the genre
+           name sits on a tab above the card's top edge, tabs staggered */
         .shelf {
+            position: relative;
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
             border-radius: 12px;
-            margin-bottom: 8px;
-            overflow: hidden;
-        }
-
-        .shelf:last-child {
-            margin-bottom: 0;
+            margin-top: 36px;
         }
 
         .shelf-header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 14px 16px;
+            justify-content: flex-end;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 12px;
             cursor: pointer;
             user-select: none;
-            transition: background 0.2s ease;
         }
 
-        .shelf-header:hover,
-        .shelf:not(.collapsed) > .shelf-header {
-            background: var(--bg-card-hover);
-        }
-
+        /* The tab sits on the card's top edge and covers the hairline below it */
         .shelf-header .genre-title {
-            flex: 1;
+            position: absolute;
+            top: -29px;
+            left: 12px;
+            height: 30px;
+            max-width: calc(100% - 24px);
+            padding: 4px 12px 0;
+            line-height: 22px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            color: var(--text-secondary);
             min-width: 0;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            transition: color 0.15s ease;
+        }
+
+        .shelf:nth-child(3n+2) .genre-title { left: 40px; }
+        .shelf:nth-child(3n+3) .genre-title { left: 68px; }
+
+        .shelf-header:hover .genre-title,
+        .shelf:not(.collapsed) .genre-title {
+            color: var(--text-primary);
         }
 
         .genre-title {
             font-family: 'Inter', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 500;
-        }
-
-        .genre-count {
-            background: transparent;
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            white-space: nowrap;
         }
 
         .shelf-all-btn {
@@ -919,9 +865,10 @@
             color: var(--text-secondary);
             background: transparent;
             border: none;
-            padding: 6px 4px;
+            padding: 8px 4px;
             cursor: pointer;
             white-space: nowrap;
+            transition: color 0.15s ease;
         }
 
         .shelf-all-btn:hover {
@@ -930,11 +877,11 @@
 
         .shelf-row {
             display: flex;
-            gap: 14px;
+            gap: 16px;
             overflow-x: auto;
             scroll-snap-type: x proximity;
             scrollbar-width: none;
-            padding: 16px;
+            padding: 4px 16px 16px;
         }
 
         .shelf-row::-webkit-scrollbar {
@@ -955,55 +902,55 @@
 
         @media (max-width: 768px) {
             .main-category-header {
-                padding: 12px 14px;
+                padding: 12px;
             }
 
             .main-category-content {
-                padding: 0 10px 10px;
+                padding: 4px 8px 8px;
             }
 
             .category-badge {
-                width: 36px;
-                height: 36px;
-                border-radius: 10px;
-                font-size: 1.1rem;
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
             }
 
             .main-category-title {
-                font-size: 1.05rem;
-                line-height: 1.25;
-            }
-
-            .main-category-header {
-                gap: 8px;
-            }
-
-            .category-heading {
-                gap: 10px;
-            }
-
-            .main-category-header .shuffle-btn {
-                width: 34px;
-                height: 34px;
                 font-size: 1rem;
             }
 
-            .shelf-row {
-                gap: 10px;
-                padding: 14px;
+            .category-heading {
+                gap: 8px;
             }
 
-            .shelf-header {
-                padding: 12px 14px;
+            .shuffle-btn {
+                width: 32px;
+                height: 32px;
+            }
+
+            .shelf-row {
+                gap: 12px;
+                padding: 4px 12px 12px;
             }
 
             .shelf-row .album-card {
-                flex-basis: 118px;
+                flex-basis: 116px;
             }
 
             .shelf.grid .shelf-row .album-card {
-                flex-basis: calc(33.333% - 7px);
+                flex-basis: calc(33.333% - 8px);
             }
+
+            .shelf:nth-child(3n+2) .genre-title { left: 28px; }
+            .shelf:nth-child(3n+3) .genre-title { left: 44px; }
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
         }
 
         /* Album Cards */
@@ -1156,13 +1103,13 @@
             display: block;
             font-size: 0.85rem;
             color: var(--text-secondary);
-            margin: 12px 0 6px;
+            margin: 12px 0 8px;
         }
 
         .genre-dialog select,
         .genre-dialog input {
             width: 100%;
-            padding: 10px;
+            padding: 12px;
             font-size: 1rem;
             background: var(--bg-card);
             color: var(--text-primary);
@@ -1175,12 +1122,12 @@
         }
 
         .genre-dialog .genre-dialog-hint {
-            margin: 6px 0 0;
+            margin: 8px 0 0;
             font-size: 0.8rem;
         }
 
         .genre-dialog .settings-actions button {
-            padding: 10px 18px;
+            padding: 12px 16px;
             font-size: 0.9rem;
         }
 
@@ -1218,7 +1165,7 @@
         /* Footer */
         .app-footer {
             text-align: center;
-            padding: 30px 20px 20px;
+            padding: 32px 20px 20px;
             color: var(--text-secondary);
             font-size: 0.85rem;
             opacity: 0.6;
@@ -1247,7 +1194,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script>
-        const APP_VERSION = '1.8.4';
+        const APP_VERSION = '1.9.0';
 
         class AlbumLibraryApp {
             constructor() {
@@ -1265,6 +1212,7 @@
                 this.mainCategories = this.createMainCategories();
                 this.categoryIndex = this.buildCategoryIndex();
                 this.categoryIcons = this.createCategoryIcons();
+                this.uiIcons = this.createUiIcons();
                 this.genreMergeIndex = this.buildGenreMergeIndex();
                 
                 // Default category order
@@ -1437,6 +1385,27 @@
                     '🌍 World': ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M3.6 9h16.8', 'M3.6 15h16.8', 'M11.5 3a17 17 0 0 0 0 18', 'M12.5 3a17 17 0 0 1 0 18'],
                     'other': ['M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0', 'M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M7 12a5 5 0 0 1 5 -5', 'M12 17a5 5 0 0 0 5 -5']
                 };
+            }
+
+            createUiIcons() {
+                return {
+                    settings: ['M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z', 'M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'],
+                    csv: ['M14 3v4a1 1 0 0 0 1 1h4', 'M5 13v-8a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5.5m-9.5 -2h7m-3 -3l3 3l-3 3'],
+                    save: ['M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2', 'M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M14 4l0 4l-6 0l0 -4'],
+                    open: ['M5 19l2.757 -7.351a1 1 0 0 1 .936 -.649h12.307a1 1 0 0 1 .986 1.164l-.996 5.211a2 2 0 0 1 -1.964 1.625h-14.026a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v2'],
+                    tags: ['M3 8v4.172a2 2 0 0 0 .586 1.414l5.71 5.71a2.41 2.41 0 0 0 3.408 0l3.592 -3.592a2.41 2.41 0 0 0 0 -3.408l-5.71 -5.71a2 2 0 0 0 -1.414 -.586h-4.172a2 2 0 0 0 -2 2z', 'M18 19l1.592 -1.592a4.82 4.82 0 0 0 0 -6.816l-4.592 -4.592', 'M7 10h-.01'],
+                    edit: ['M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4', 'M13.5 6.5l4 4'],
+                    chevron: ['M6 9l6 6l6 -6'],
+                    grip: ['M9 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M9 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M9 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M15 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M15 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M15 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'],
+                    shuffle: ['M18 4l3 3l-3 3', 'M18 20l3 -3l-3 -3', 'M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5', 'M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3'],
+                    reroll: ['M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'],
+                    back: ['M5 12l14 0', 'M5 12l6 6', 'M5 12l6 -6'],
+                    music: ['M14 3v4a1 1 0 0 0 1 1h4', 'M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z', 'M11 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M12 16l0 -5l2 1']
+                };
+            }
+
+            icon(name, size = 16) {
+                return `<svg class="ui-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${this.uiIcons[name].map(d => `<path d="${d}"/>`).join('')}</svg>`;
             }
 
             categoryIcon(category, size = 22) {
@@ -1704,7 +1673,7 @@
             showUploadScreen() {
                 const backButton = this.albums.length > 0
                     ? `<div class="button-container">
-                           <button class="reset-btn" onclick="app.renderAlbumsByGenre()">← Zurück zur Sammlung</button>
+                           <button class="reset-btn" onclick="app.renderAlbumsByGenre()">${this.icon('back')} Zurück zur Sammlung</button>
                        </div>`
                     : '';
 
@@ -1713,13 +1682,13 @@
                     <div class="upload-cards-container">
                         <div class="upload-card">
                             <div class="upload-card-header">
-                                <div class="upload-card-icon">📁</div>
+                                <div class="upload-card-icon">${this.icon('music', 32)}</div>
                                 <h2>Neue Sammlung</h2>
                                 <p>CSV-Datei mit deiner Musiksammlung</p>
                             </div>
                             
                             <div class="upload-area" id="uploadArea">
-                                <div class="upload-icon">📁</div>
+                                <div class="upload-icon">${this.icon('csv', 28)}</div>
                                 <div class="upload-text">CSV-Datei hier ablegen</div>
                                 <div class="upload-hint">oder klicken zum Auswählen</div>
                                 <button class="upload-btn" id="uploadBtn">
@@ -1745,24 +1714,24 @@ Abbey Road,The Beatles</code>
 
                         <div class="upload-card">
                             <div class="upload-card-header">
-                                <div class="upload-card-icon">📂</div>
+                                <div class="upload-card-icon">${this.icon('open', 32)}</div>
                                 <h2>Backup wiederherstellen</h2>
                                 <p>Lade eine gespeicherte JSON-Datei</p>
                             </div>
                             
                             <div class="backup-restore-area">
-                                <div class="backup-icon">📂</div>
+                                <div class="backup-icon">${this.icon('open', 28)}</div>
                                 <p style="color: rgba(255,255,255,0.8); margin-bottom: 20px;">
                                     Stelle deine Sammlung aus einem Backup wieder her.
-                                    <br><strong>Keine API-Calls</strong> – instant laden!
+                                    <br>Lädt sofort, ohne Abfragen bei Last.fm
                                 </p>
                                 <button class="backup-restore-btn" onclick="document.getElementById('import-file-upload').click()">
-                                    📂 Backup-Datei wählen
+                                    ${this.icon('open')} Backup-Datei wählen
                                 </button>
                                 <input type="file" id="import-file-upload" accept=".json" style="display: none;" onchange="app.importBackup(event)">
                                 
                                 <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
-                                    <p style="font-size: 0.85rem; opacity: 0.6; margin-bottom: 8px;">💡 Wo finde ich Backups?</p>
+                                    <p style="font-size: 0.85rem; opacity: 0.6; margin-bottom: 8px;">Wo finde ich Backups?</p>
                                     <p style="font-size: 0.8rem; opacity: 0.5;">
                                         Backups werden nach jedem CSV-Import automatisch heruntergeladen.
                                         Format: <code style="font-size: 0.75rem;">record-shelf-backup-YYYY-MM-DD.json</code>
@@ -1812,7 +1781,7 @@ Abbey Road,The Beatles</code>
                 document.getElementById('app').innerHTML = `
                     <div class="settings-container">
                         <div class="settings-header">
-                            <h1>⚙️ Einstellungen</h1>
+                            <h1>Einstellungen</h1>
                             <p style="color: var(--text-secondary);">Passe Record Shelf an deine Bedürfnisse an</p>
                         </div>
 
@@ -1834,7 +1803,7 @@ Abbey Road,The Beatles</code>
                             <ul class="category-list" id="categoryList">
                                 ${this.categoryOrder.map((cat, index) => `
                                     <li class="category-item" data-index="${index}" data-category="${this.escapeAttr(cat)}" draggable="true">
-                                        <span class="drag-handle">☰</span>
+                                        <span class="drag-handle">${this.icon('grip', 18)}</span>
                                         <span class="category-item-content">${this.categoryIcon(cat, 18)}${this.escapeHtml(this.categoryLabel(cat))}</span>
                                     </li>
                                 `).join('')}
@@ -1842,17 +1811,17 @@ Abbey Road,The Beatles</code>
 
                             <div class="settings-actions">
                                 <button class="btn-secondary" onclick="app.resetCategoryOrder()">
-                                    🔄 Standard wiederherstellen
+                                    Standard wiederherstellen
                                 </button>
                                 <button class="btn-primary" onclick="app.saveCategoryOrder()">
-                                    💾 Speichern & Zurück
+                                    Speichern und zurück
                                 </button>
                             </div>
                         </div>
 
                         <div style="text-align: center; margin-top: 20px;">
                             <button class="btn-secondary" onclick="app.renderAlbumsByGenre()">
-                                ← Zurück ohne Speichern
+                                ${this.icon('back')} Zurück ohne Speichern
                             </button>
                         </div>
 
@@ -2179,7 +2148,7 @@ Abbey Road,The Beatles</code>
                     const months = Math.floor(diffDays / 30);
                     timeText = `vor ${months} Monat${months > 1 ? 'en' : ''}`;
                 }
-                return `${diffDays > 30 ? '⚠️' : '✅'} Letztes: ${timeText}`;
+                return diffDays > 30 ? `Letztes Backup: ${timeText}, bitte neu sichern` : `Letztes Backup: ${timeText}`;
             }
 
             toggleBackupMenu(event) {
@@ -2347,40 +2316,40 @@ Abbey Road,The Beatles</code>
                     <div class="button-container">
                         <div class="backup-dropdown">
                             <button class="backup-dropdown-btn" onclick="app.toggleBackupMenu(event)">
-                                <span>⚙️ Optionen</span>
-                                <span class="dropdown-arrow">▾</span>
+                                ${this.icon('settings')}<span>Optionen</span>
+                                <span class="dropdown-arrow">${this.icon('chevron', 14)}</span>
                             </button>
                             <div class="backup-dropdown-menu" id="backupMenu">
                                 <button onclick="app.loadNewCSV(); app.closeBackupMenu();">
-                                    <span class="menu-icon">📄</span>
+                                    <span class="menu-icon">${this.icon('csv', 18)}</span>
                                     <div>
                                         <div class="menu-title">CSV importieren</div>
                                         <div class="menu-desc">Sammlung aus Tidal-Export aktualisieren</div>
                                     </div>
                                 </button>
                                 <button onclick="app.exportBackup(); app.closeBackupMenu();">
-                                    <span class="menu-icon">💾</span>
+                                    <span class="menu-icon">${this.icon('save', 18)}</span>
                                     <div>
                                         <div class="menu-title">Backup erstellen</div>
                                         <div class="menu-desc">JSON-Datei downloaden</div>
                                     </div>
                                 </button>
                                 <button onclick="document.getElementById('import-file').click(); app.closeBackupMenu();">
-                                    <span class="menu-icon">📂</span>
+                                    <span class="menu-icon">${this.icon('open', 18)}</span>
                                     <div>
                                         <div class="menu-title">Backup laden</div>
                                         <div class="menu-desc">JSON-Datei importieren</div>
                                     </div>
                                 </button>
                                 <button onclick="app.closeBackupMenu(); app.redetermineGenres();">
-                                    <span class="menu-icon">🔄</span>
+                                    <span class="menu-icon">${this.icon('tags', 18)}</span>
                                     <div>
                                         <div class="menu-title">Genres neu bestimmen</div>
                                         <div class="menu-desc">Alle Künstler neu bei Last.fm abfragen</div>
                                     </div>
                                 </button>
                                 <button onclick="app.showSettingsScreen(); app.closeBackupMenu();">
-                                    <span class="menu-icon">⚙️</span>
+                                    <span class="menu-icon">${this.icon('settings', 18)}</span>
                                     <div>
                                         <div class="menu-title">Einstellungen</div>
                                         <div class="menu-desc">Kategorien sortieren</div>
@@ -2399,15 +2368,15 @@ Abbey Road,The Beatles</code>
                     
                     <div class="stats">
                         <div class="stat-item">
-                            <span class="stat-number">${this.albums.length}</span>
+                            <span class="stat-number">${this.albums.length.toLocaleString('de-DE')}</span>
                             <span class="stat-label">Alben</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">${uniqueArtists}</span>
+                            <span class="stat-number">${uniqueArtists.toLocaleString('de-DE')}</span>
                             <span class="stat-label">Musiker:innen</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">${totalGenres}</span>
+                            <span class="stat-number">${totalGenres.toLocaleString('de-DE')}</span>
                             <span class="stat-label">Genres</span>
                         </div>
                     </div>
@@ -2439,12 +2408,12 @@ Abbey Road,The Beatles</code>
                                 <div class="category-heading">
                                     <span class="category-badge" style="background: ${badgeColor}">${this.categoryIcon(mainCategory)}</span>
                                     <span class="main-category-title">${this.escapeHtml(this.categoryLabel(mainCategory))}</span>
-                                    <span class="main-category-count">${totalAlbums}</span>
+                                    <span class="main-category-count">${totalAlbums.toLocaleString('de-DE')}</span>
                                 </div>
-                                <button class="shuffle-btn" onclick="event.stopPropagation(); app.shuffleCategory('${mainCategory.replace(/'/g, "\\'")}')" title="Zufälliges Album abspielen">
-                                    ↻
+                                <button class="shuffle-btn" onclick="event.stopPropagation(); app.shuffleCategory('${mainCategory.replace(/'/g, "\\'")}')" title="Zufälliges Album abspielen" aria-label="Zufälliges Album abspielen">
+                                    ${this.icon('shuffle')}
                                 </button>
-                                <span class="collapse-icon">▼</span>
+                                <span class="collapse-icon">${this.icon('chevron')}</span>
                             </div>
                             <div class="main-category-content">
                     `;
@@ -2455,7 +2424,7 @@ Abbey Road,The Beatles</code>
 
                         // Shuffle button only if more than 3 albums
                         const shuffleBtn = albums.length > 3
-                            ? `<button class="genre-shuffle-btn" onclick="event.stopPropagation(); app.shuffleShelf(this)" title="Zufälliges Album abspielen">↻</button>`
+                            ? `<button class="genre-shuffle-btn" onclick="event.stopPropagation(); app.shuffleShelf(this)" title="Zufälliges Album abspielen" aria-label="Zufälliges Album abspielen">${this.icon('shuffle', 14)}</button>`
                             : '';
                         const allBtn = albums.length > 3
                             ? `<button class="shelf-all-btn" onclick="event.stopPropagation(); app.toggleShelfGrid(this)">Alle</button>`
@@ -2465,10 +2434,10 @@ Abbey Road,The Beatles</code>
                             <div class="shelf ${shelfCollapsed ? 'collapsed' : ''}" data-genre="${this.escapeAttr(genre)}">
                                 <div class="shelf-header" onclick="app.toggleShelf(this.parentElement)">
                                     <span class="genre-title">${this.escapeHtml(genre)}</span>
-                                    <span class="genre-count">${albums.length}</span>
+                                    <span class="genre-count">${albums.length.toLocaleString('de-DE')}</span>
                                     ${allBtn}
                                     ${shuffleBtn}
-                                    <span class="collapse-icon">▼</span>
+                                    <span class="collapse-icon">${this.icon('chevron')}</span>
                                 </div>
                                 <div class="shelf-row">
                                     ${albums.map(album => this.renderAlbumCard(album, genre)).join('')}
@@ -2525,11 +2494,7 @@ Abbey Road,The Beatles</code>
                         </div>
                         <div class="random-reroll">
                             <button class="shuffle-btn" onclick="app.rerollRandomAlbums()" title="Andere Zufallsalben" aria-label="Andere Zufallsalben">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line>
-                                    <polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line>
-                                    <line x1="4" y1="4" x2="9" y2="9"></line>
-                                </svg>
+                                ${this.icon('reroll', 18)}
                             </button>
                         </div>
                     </div>
@@ -2626,7 +2591,7 @@ Abbey Road,The Beatles</code>
             exportBackup() {
                 try {
                     this.downloadBackup();
-                    this.showToast('✅ Backup gespeichert');
+                    this.showToast('Backup gespeichert');
                 } catch (error) {
                     console.error('Fehler beim Exportieren:', error);
                     alert('Fehler beim Erstellen des Backups: ' + error.message);
@@ -2713,7 +2678,7 @@ Abbey Road,The Beatles</code>
                 this.applyGenreOverrides(this.albums);
                 if (!await this.saveToIndexedDB()) return;
                 this.renderAlbumsByGenre();
-                this.showToast(`✅ ${count} Korrekturen übernommen (${matching} Alben)`);
+                this.showToast(`${count} Korrekturen übernommen (${matching} Alben)`);
             }
 
             // Album played via the Tidal app; album page or search in the web player as fallback
@@ -2763,7 +2728,7 @@ Abbey Road,The Beatles</code>
                         ${cover}
                         <button class="album-edit-btn"
                                 onclick="event.stopPropagation(); app.showGenreDialog(this.parentElement.dataset.artist, this.parentElement.dataset.album)"
-                                title="Genre ändern" aria-label="Genre ändern">✎</button>
+                                title="Genre ändern" aria-label="Genre ändern">${this.icon('edit', 14)}</button>
                         <div class="album-info">
                             <div class="album-title">${this.escapeHtml(album.album || 'Unknown Album')}</div>
                             <div class="album-artist">${this.escapeHtml(album.artist || 'Unknown Artist')}</div>
@@ -2953,8 +2918,8 @@ Abbey Road,The Beatles</code>
                 this.renderAlbumsByGenre();
                 const withoutCategory = this.albums.filter(album => this.isOther(album.genre)).length;
                 this.showToast(withoutCategory
-                    ? `⚠️ Genres neu bestimmt; ${withoutCategory} Alben noch ohne Kategorie (mit ✎ zuordnen)`
-                    : '✅ Genres neu bestimmt');
+                    ? `Genres neu bestimmt, ${withoutCategory.toLocaleString('de-DE')} Alben noch ohne Kategorie (mit dem Stift zuordnen)`
+                    : 'Genres neu bestimmt');
             }
 
             showLoading(message = 'Verarbeite CSV-Datei...', current = 0, total = 0) {
@@ -3128,7 +3093,7 @@ Abbey Road,The Beatles</code>
                 const scrollY = window.scrollY;
                 this.renderAlbumsByGenre();
                 window.scrollTo(0, scrollY);
-                this.showToast(`✅ ${album ? album.album : artist}: ${genre} → ${this.categoryLabel(this.getMainCategory(genre))}`);
+                this.showToast(`${album ? album.album : artist}: ${genre}, ${this.categoryLabel(this.getMainCategory(genre))}`);
             }
 
             sleep(ms) {

@@ -8,6 +8,7 @@ Persönliche Web-App für die eigene Albensammlung: eine einzige Datei (`index.h
 
 ## Änderungen
 
+- **v1.9.0** (Unslop): Linien-Icons (Tabler) statt Emojis und Textzeichen; Genres als Trennkarten mit versetzten Laschen; warme, fast graue Farbskala; Farbwolke hinter den Zufallsalben entfernt, Cover größer; Zahlen im deutschen Format; ruhigere Bewegung (keine Sprünge und Drehungen beim Drüberfahren); Abstände im 4-px-Raster; Kategorie-Titel ohne Umbruch; nicht mehr ladbare Cover als leere Fläche
 - **v1.8.4** (Audit): ✎ bei Samplern gilt nur für das eine Album; CSV-Import fragt, bevor Alben wegfallen; CSV-Prüfung über die Spaltennamen, Endung egal ob .csv oder .CSV; Tidal-ID nur Ziffern; Speicherfehler werden gemeldet statt „✅“; Tidal-Links an einer Stelle; „Nie zusammenfassen“ gilt pro Album; Änderungsliste aus index.html in diese README; toter Code entfernt; test.html mit 22 Fällen
 - **v1.8.3**: Genre-Korrekturen auch pro Album (z. B. für Sampler von "Various Artists"); "Backup laden" übernimmt auch eine Datei nur mit Korrekturen, ohne die Alben anzufassen
 - **v1.8.2**: Kabarett/Cabaret → Pop, Neocrust → Rock & Alternative, Meditative/New age → Electronic & Synth; Länder und Jahreszahlen gelten nicht mehr als Genre (z. B. "Austrian" → Unknown); Fix: Genres mit eigener Kategorie-Wahl zählten in der Meldung als "ohne Kategorie"
