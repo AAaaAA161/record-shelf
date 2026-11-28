@@ -803,54 +803,41 @@
             display: none;
         }
 
-        /* Genre shelves look like divider cards in a record bin: the genre
-           name sits on a tab above the card's top edge, tabs staggered */
+        /* Genre shelves: one box per genre inside the category card */
         .shelf {
-            position: relative;
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            margin-top: 36px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .shelf:last-child {
+            margin-bottom: 0;
         }
 
         .shelf-header {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
             gap: 8px;
-            min-height: 44px;
-            padding: 0 12px;
+            min-height: 48px;
+            padding: 8px 12px 8px 16px;
             cursor: pointer;
             user-select: none;
+            transition: background-color 0.15s ease;
         }
 
-        /* The tab sits on the card's top edge and covers the hairline below it */
+        .shelf-header:hover,
+        .shelf:not(.collapsed) > .shelf-header {
+            background: var(--bg-card-hover);
+        }
+
         .shelf-header .genre-title {
-            position: absolute;
-            top: -29px;
-            left: 12px;
-            height: 30px;
-            max-width: calc(100% - 24px);
-            padding: 4px 12px 0;
-            line-height: 22px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-bottom: none;
-            border-radius: 8px 8px 0 0;
-            color: var(--text-secondary);
+            flex: 1;
             min-width: 0;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            transition: color 0.15s ease;
-        }
-
-        .shelf:nth-child(3n+2) .genre-title { left: 40px; }
-        .shelf:nth-child(3n+3) .genre-title { left: 68px; }
-
-        .shelf-header:hover .genre-title,
-        .shelf:not(.collapsed) .genre-title {
-            color: var(--text-primary);
         }
 
         .genre-title {
@@ -881,7 +868,7 @@
             overflow-x: auto;
             scroll-snap-type: x proximity;
             scrollbar-width: none;
-            padding: 4px 16px 16px;
+            padding: 16px;
         }
 
         .shelf-row::-webkit-scrollbar {
@@ -930,7 +917,7 @@
 
             .shelf-row {
                 gap: 12px;
-                padding: 4px 12px 12px;
+                padding: 12px;
             }
 
             .shelf-row .album-card {
@@ -940,9 +927,6 @@
             .shelf.grid .shelf-row .album-card {
                 flex-basis: calc(33.333% - 8px);
             }
-
-            .shelf:nth-child(3n+2) .genre-title { left: 28px; }
-            .shelf:nth-child(3n+3) .genre-title { left: 44px; }
         }
 
         button:active {
