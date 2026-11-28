@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Shelf – Tests</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #1f2128; color: #fff; padding: 16px; }
+        li.ok { color: #7bd88f; } li.fail { color: #ff7b7b; }
+        iframe { display: none; }
+    </style>
+</head>
+<body>
+    <h1 id="summary">Tests laufen…</h1>
+    <ul id="results"></ul>
+    <!-- Loads the real app; all saving, network and dialogs are switched off before the tests touch it -->
+    <iframe id="app" src="index.html"></iframe>
+    <script>
+        const results = [];
+        const check = (name, actual, expected) => {
+            const ok = JSON.stringify(actual) === JSON.stringify(expected);
+            results.push({ name, ok, detail: ok ? '' : ` → ${JSON.stringify(actual)}, erwartet ${JSON.stringify(expected)}` });
+        };
+
+        document.getElementById('app').addEventListener('load', async () => {
+            const win = document.getElementById('app').contentWindow;
+            // Wait until the app has finished loading its own data, so it cannot overwrite the fixtures
+            // `const app` in index.html is not a window property, so read it through the frame's scope
+            const getApp = () => { try { return win.eval('app'); } catch (error) { return null; } };
+            while (!getApp() || win.document.querySelector('.loading')) await new Promise(r => setTimeout(r, 100));
+            const app = getApp();
+            app.saveToIndexedDB = async () => true;
+            app.storeUiState = () => {};
+            app.lastfmRequest = async () => ({});
+            app.loadAllAlbumData = async imported => { app.imported = imported; };
+            win.confirm = () => true;
+            win.alert = () => {};
+            const cat = genre => app.categoryLabel(app.getMainCategory(genre));
+            app.categoryOverrides = {}; app.genreOverrides = {}; app.albumGenreOverrides = {}; app.artistTags = {};
+
+            // Genre names and categories
+            check('trip hop = trip-hop', app.mapGenre('trip hop'), app.mapGenre('trip-hop'));
+            check('Trip-hop → Electronic', cat('Trip-hop'), 'Electronic & Synth');
+            check('New wave → Rock', cat('new wave'), 'Rock & Alternative');
+            check('Nightcore → Electronic', cat('nightcore'), 'Electronic & Synth');
+            check('R&b wird R&B', app.mapGenre('R&b'), 'R&B');
+            check('drum n bass = drum and bass', app.mapGenre('drum n bass'), app.mapGenre('drum and bass'));
+            check('Kabarett → Pop', cat('kabarett'), 'Pop');
+            check('Unbekanntes → Other', cat('xyzcore music'), 'Other');
+
+            // Picking a genre from tags
+            check('Land ist kein Genre', app.classifyTags(['female vocalists', 'austrian']), 'Unknown');
+            check('erstes bekanntes Tag', app.classifyTags(['seen live', 'glam rock', 'rock']), 'Glam rock');
+            check('Namens-Tag übersprungen', app.classifyTags(['beyonce', 'rnb']), 'R&B');
+            check('mehrere Künstler', app.artistNameVariants('Kendrick Lamar, SZA'), ['Kendrick Lamar, SZA', 'Kendrick Lamar']);
+
+            // Small genres shown inside bigger ones
+            app.minGenreSize = 3;
+            app.albums = [
+                { artist: 'J1', album: 'a', genre: 'Jazz' }, { artist: 'J2', album: 'b', genre: 'Jazz' },
+                { artist: 'J3', album: 'c', genre: 'Jazz' }, { artist: 'FJ', album: 'd', genre: 'Free jazz' },
+                { artist: 'D', album: 'e', genre: 'Drone' },
+                { artist: 'Various Artists', album: 'Tribute', genre: 'Bluegrass' }
+            ];
+            app.albumGenreOverrides = { 'various artists|tribute': 'Bluegrass' };
+            const shelves = app.assignShelves();
+            const shelfOf = title => shelves.get(app.albums.find(a => a.album === title)).shelf;
+            check('Free jazz im Regal Jazz', shelfOf('d'), 'Jazz');
+            check('einziges Metal-Regal heißt Metal', shelfOf('e'), 'Metal');
+            check('Genre von Hand bleibt eigenes Regal', shelfOf('Tribute'), 'Bluegrass');
+
+            // ✎ on a sampler only touches that album
+            app.albums = [
+                { artist: 'Various Artists', album: 'One', genre: 'Punk' },
+                { artist: 'Various Artists', album: 'Two', genre: 'Folk' }
+            ];
+            app.albumGenreOverrides = { 'various artists|one': 'Punk', 'various artists|two': 'Folk' };
+            await app.setGenreOverride('Various Artists', 'Punk', '🎤 Pop', app.albums[0]);
+            check('Nur Kategorie geändert: Korrekturen bleiben', Object.keys(app.albumGenreOverrides).length, 2);
+            await app.setGenreOverride('Various Artists', 'Jazz', 'auto', app.albums[0]);
+            check('Sampler-Genre nur für ein Album', app.albums.map(a => a.genre), ['Jazz', 'Folk']);
+
+            // A file with only corrections never replaces the collection
+            app.albums = [{ artist: 'A', album: 'x', genre: 'Rock' }, { artist: 'B', album: 'y', genre: 'Unknown' }];
+            app.genreOverrides = {}; app.albumGenreOverrides = {};
+            await app.importCorrections({ genreOverrides: { b: 'Folk' } });
+            check('Korrektur-Datei: Alben bleiben', app.albums.length, 2);
+            check('Korrektur-Datei: Genre gesetzt', app.albums[1].genre, 'Folk');
+
+            // CSV import
+            const rows = [{ Album: '', 'Artist name': 'Leer' }, { Album: 'Z', 'Artist name': 'C', 'Tidal - id': "12'3" }];
+            app.processCSV(rows, ['Album', 'Artist name', 'Tidal - id']);
+            check('erste Zeile leer: Import geht trotzdem', app.imported?.length, 1);
+            check('Tidal-ID nur Ziffern', app.imported?.[0].tidalId, '123');
+            app.imported = null;
+            win.confirm = () => false;
+            app.processCSV([{ Album: 'x', 'Artist name': 'A' }], ['Album', 'Artist name']);
+            check('Rückfrage abgelehnt: nichts ersetzt', [app.imported, app.albums.length], [null, 2]);
+
+            const failed = results.filter(r => !r.ok).length;
+            document.getElementById('summary').textContent = failed ? `${failed} von ${results.length} Tests fehlgeschlagen` : `Alle ${results.length} Tests grün`;
+            document.getElementById('results').innerHTML = results
+                .map(r => `<li class="${r.ok ? 'ok' : 'fail'}">${r.ok ? '✓' : '✗'} ${r.name}${r.detail}</li>`).join('');
+        });
+    </script>
+</body>
+</html>

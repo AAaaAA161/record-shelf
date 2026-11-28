@@ -1,1 +1,33 @@
-# 📀 Record Shelf 
+# 📀 Record Shelf
+
+Persönliche Web-App für die eigene Albensammlung: eine einzige Datei (`index.html`), läuft auf GitHub Pages unter https://aaaaaa161.github.io/record-shelf/.
+
+- **Daten:** Tidal-Export als CSV (Spalten `Album`, `Artist name`, optional `Tidal - id`). Gespeichert wird im Browser (IndexedDB); Backups als JSON über das Optionen-Menü.
+- **Genres und Cover:** von Last.fm (Top-Tags von Künstler und Album). Korrekturen von Hand mit ✎ pro Künstler oder pro Album.
+- **Tests:** `test.html` im Browser öffnen (gleicher Ordner, lokaler Webserver), zeigt rot oder grün.
+
+## Änderungen
+
+- **v1.8.4** (Audit): ✎ bei Samplern gilt nur für das eine Album; CSV-Import fragt, bevor Alben wegfallen; CSV-Prüfung über die Spaltennamen, Endung egal ob .csv oder .CSV; Tidal-ID nur Ziffern; Speicherfehler werden gemeldet statt „✅“; Tidal-Links an einer Stelle; „Nie zusammenfassen“ gilt pro Album; Änderungsliste aus index.html in diese README; toter Code entfernt; test.html mit 22 Fällen
+- **v1.8.3**: Genre-Korrekturen auch pro Album (z. B. für Sampler von "Various Artists"); "Backup laden" übernimmt auch eine Datei nur mit Korrekturen, ohne die Alben anzufassen
+- **v1.8.2**: Kabarett/Cabaret → Pop, Neocrust → Rock & Alternative, Meditative/New age → Electronic & Synth; Länder und Jahreszahlen gelten nicht mehr als Genre (z. B. "Austrian" → Unknown); Fix: Genres mit eigener Kategorie-Wahl zählten in der Meldung als "ohne Kategorie"
+- **v1.8.1** (weniger Other/Unknown): Last.fm-Autokorrektur für Künstler- und Albumnamen; Mehrere Künstler im Feld ("A, B", "A feat. B"): erster Künstler wird zusätzlich versucht; Ohne Kategorie: die Tags des Albums selbst werden abgefragt; Alle Top-10-Tags werden geprüft, Jahreszahlen übersprungen; mehr Genres zugeordnet
+- **v1.8.0** (weniger Genres): Kleine Genres erscheinen in einem größeren Genre (Einstellung "Mindestgröße pro Genre", Standard 3); Ziel: ein Last.fm-Tag des Künstlers, das ein großes Genre ist; sonst Namensende; sonst "Weitere …"; Nur Anzeige: das genaue Genre bleibt gespeichert und steht klein unter dem Album; Von Hand gesetzte Genres werden nie zusammengefasst
+- **v1.7.0** (Regale): Jedes Genre ist eine waagrecht wischbare Reihe von Covern; "Alle" zeigt sie als Raster; Kategorien als Karten mit farbigem Symbol, Genres als Kästen darin; Einheitliche Linien-Icons für Kategorien (Tabler Icons, MIT) statt Emojis; Kategorien und Genres einklappbar, anfangs alles zu; Aufgeklapptes wird im Browser gemerkt; Kategorie-Leiste oben bleibt beim Scrollen sichtbar und springt zur Kategorie; Zufallsknöpfe pro Kategorie und Genre bleiben
+- **v1.6.0** (Genres): Feinere Genres: Trip-hop, Ambient, House, IDM, Dream pop … bleiben eigene Genres; Klügere Tag-Wahl: erstes der Top-6-Tags, das ein bekanntes Genre ist; Last.fm-Tags pro Künstler werden gespeichert (Neu-Zuordnung ohne neue Abfrage); Menü "Genres neu bestimmen" (lädt vorher automatisch ein Backup herunter)
+- **v1.5.1** (Genre-Zuordnung): Schreibweisen vereinheitlicht ("trip hop" = "trip-hop", "drum n bass" = "drum and bass"); Keine Fehlgriffe mehr über Stichwörter ("New wave" → Rock statt Electronic, "Trip hop" ≠ Urban); Viele Genres zugeordnet, die vorher in "Other" landeten (Chanson, Fado, Disco, Gospel …); Schreibweise: R&B, UK garage, IDM; Industrial → Experimental; Echte Genres (Gospel, New age, Mathcore …) nicht mehr auf der Blacklist
+- **v1.5.0** (Optik): Untertitel unter dem Logo entfernt, Zufallsalben-Knopf mit Shuffle-Symbol; Schreibschrift nur noch im Logo, Kategorien in Inter; Cover ohne Kartenbox, flachere Flächen ohne Schatten; Neutrale Platzhalter mit Initialen statt bunter Verläufe; Zufallsalben mit unscharfem Cover als Hintergrund
+- **v1.4.9**: 🐛 Knöpfe oben ragen am Handy nicht mehr über den Rand; "CSV importieren" ist jetzt im Optionen-Menü; Albumtitel zweizeilig, Genre ändern über ✎ auf dem Cover; Besser lesbare Zahlen (Statistik, Anzahl pro Genre/Kategorie); Zufallsalben oben neu würfeln
+- **v1.4.8**: 🗂️ Kategorie pro Genre wählbar (im Genre-Dialog), z. B. "Hard bop" → Traditional & Roots; Gilt für alle Alben mit diesem Genre, bleibt bei Import und im Backup erhalten
+- **v1.4.7**: ✎ Genre von Hand ändern: Tipp auf das Genre-Schild eines Albums; Gilt für alle Alben des Künstlers, bleibt bei CSV-Import und Neuladen erhalten; Korrekturen sind im Backup enthalten
+- **v1.4.6**: 🐛 Zufall pro Kategorie nimmt nur noch Alben dieser Kategorie (auch "Other"); 🐛 "Neue CSV laden" löscht die Sammlung erst, wenn der neue Import fertig ist; ⚡ CSV-Import lädt nur neue Alben (und fehlende Genres/Cover) von Last.fm; 🛡️ Last.fm gedrosselt, mit automatischer Wiederholung bei Fehlern; ✅ Rückmeldung nach "Backup erstellen"; 🧹 Ungenutzten Code entfernt
+- **v1.4.5**: 🧹 PWA-Code entfernt (Manifest, Service Worker, Install-Prompt); 🧹 Netlify-Reste entfernt (package.json, Deployment-Anleitung)
+- **v1.4.4**: 🔧 CSV-Parsing-Fix: Unterstützt jetzt Tidal Export Format!; ✅ Flexible Spaltennamen: "Album", "Artist name", "Tidal - id"; 🎯 Zero-Config: Tidal CSV funktioniert ohne Änderungen; 🐛 Regression-Fix: Tidal öffnet wieder Alben statt Suche
+- **v1.4.3**: 🎲 Random-Alben-Fix: Korrekte uniforme Zufallsauswahl; ❌ Bias entfernt: Alle Alben haben jetzt gleiche Chance; ⚡ Performance: 1000x schneller (direkte Auswahl statt Shuffle); 🐛 Bug gefunden durch User-Feedback!
+- **v1.4.2**: 🧹 Code-Optimierung: 43 Zeilen entfernt (~1.5% kleiner); ❌ Ungenutztes CSS entfernt (settings-btn); ❌ Redundante console.logs entfernt (von 34 auf 15 reduziert); ❌ Unnötige !important Flags entfernt; ✨ Saubererer, wartbarer Code
+- **v1.4.1**: 🔄 Menü-Konsolidierung: Backup & Einstellungen in einem "Optionen" Dropdown; 📱 Touch Events Fix: Drag & Drop funktioniert jetzt in Firefox/Android; ✨ Nur 2 Buttons: Besseres Layout auf kleinen Screens
+- **v1.4.0**: ⚙️ Einstellungen-Seite mit Kategorie-Sortierung; Drag & Drop: Hauptkategorien umsortieren; Persistierung der Kategorie-Reihenfolge in IndexedDB; Versionsnummer im Footer auf allen Seiten
+- **v1.3.2.3**: Mobile Polish: Random Alben kleiner (max 100px); Mobile Polish: Akkordions kompakter (kleinere Schrift, weniger Padding); Mobile Polish: Text-Umbrüche verhindert (nowrap); Mobile Polish: Abstände reduziert (10px statt 16px)
+- **v1.3.2.2**: Mobile Layout Fix: Buttons horizontal aligned; Mobile Layout Fix: Random Alben gleich groß; Mobile Layout Fix: Album-Grid immer 2 Spalten
+- **v1.3.2.1**: Storage Persistence API (fragt um Erlaubnis, Daten dauerhaft zu speichern); Hilft gegen automatisches Löschen in Brave & anderen Privacy-Browsern
+- **v1.3.2**: IndexedDB statt localStorage (robuster, persistenter); Automatisches Laden aus IndexedDB; JSON Import füllt IndexedDB automatisch

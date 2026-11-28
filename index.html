@@ -6,138 +6,7 @@
     <meta name="description" content="Deine Musiksammlung mit Tidal-Integration">
     <meta name="theme-color" content="#d4845f">
     <title>Record Shelf</title>
-    <!-- 
-        Record Shelf v1.8.3 - GitHub Pages Edition
-        Features: IndexedDB storage, Storage Persistence API, Options page, Export/Import backups, cards layout, dropdown menu
-        
-        NEU in v1.8.3:
-        - Genre-Korrekturen auch pro Album (z. B. für Sampler von "Various Artists")
-        - "Backup laden" übernimmt auch eine Datei nur mit Korrekturen, ohne die Alben anzufassen
-
-        NEU in v1.8.2:
-        - Kabarett/Cabaret → Pop, Neocrust → Rock & Alternative, Meditative/New age → Electronic & Synth
-        - Länder und Jahreszahlen gelten nicht mehr als Genre (z. B. "Austrian" → Unknown)
-        - Fix: Genres mit eigener Kategorie-Wahl zählten in der Meldung als "ohne Kategorie"
-
-        NEU in v1.8.1 (weniger Other/Unknown):
-        - Last.fm-Autokorrektur für Künstler- und Albumnamen
-        - Mehrere Künstler im Feld ("A, B", "A feat. B"): erster Künstler wird zusätzlich versucht
-        - Ohne Kategorie: die Tags des Albums selbst werden abgefragt
-        - Alle Top-10-Tags werden geprüft, Jahreszahlen übersprungen; mehr Genres zugeordnet
-
-        NEU in v1.8.0 (weniger Genres):
-        - Kleine Genres erscheinen in einem größeren Genre (Einstellung "Mindestgröße pro Genre", Standard 3)
-        - Ziel: ein Last.fm-Tag des Künstlers, das ein großes Genre ist; sonst Namensende; sonst "Weitere …"
-        - Nur Anzeige: das genaue Genre bleibt gespeichert und steht klein unter dem Album
-        - Von Hand gesetzte Genres werden nie zusammengefasst
-
-        NEU in v1.7.0 (Regale):
-        - Jedes Genre ist eine waagrecht wischbare Reihe von Covern; "Alle" zeigt sie als Raster
-        - Kategorien als Karten mit farbigem Symbol, Genres als Kästen darin
-        - Einheitliche Linien-Icons für Kategorien (Tabler Icons, MIT) statt Emojis
-        - Kategorien und Genres einklappbar, anfangs alles zu; Aufgeklapptes wird im Browser gemerkt
-        - Kategorie-Leiste oben bleibt beim Scrollen sichtbar und springt zur Kategorie
-        - Zufallsknöpfe pro Kategorie und Genre bleiben
-
-        NEU in v1.6.0 (Genres):
-        - Feinere Genres: Trip-hop, Ambient, House, IDM, Dream pop … bleiben eigene Genres
-        - Klügere Tag-Wahl: erstes der Top-6-Tags, das ein bekanntes Genre ist
-        - Last.fm-Tags pro Künstler werden gespeichert (Neu-Zuordnung ohne neue Abfrage)
-        - Menü "Genres neu bestimmen" (lädt vorher automatisch ein Backup herunter)
-
-        NEU in v1.5.1 (Genre-Zuordnung):
-        - Schreibweisen vereinheitlicht ("trip hop" = "trip-hop", "drum n bass" = "drum and bass")
-        - Keine Fehlgriffe mehr über Stichwörter ("New wave" → Rock statt Electronic, "Trip hop" ≠ Urban)
-        - Viele Genres zugeordnet, die vorher in "Other" landeten (Chanson, Fado, Disco, Gospel …)
-        - Schreibweise: R&B, UK garage, IDM; Industrial → Experimental
-        - Echte Genres (Gospel, New age, Mathcore …) nicht mehr auf der Blacklist
-
-        NEU in v1.5.0 (Optik):
-        - Untertitel unter dem Logo entfernt, Zufallsalben-Knopf mit Shuffle-Symbol
-        - Schreibschrift nur noch im Logo, Kategorien in Inter
-        - Cover ohne Kartenbox, flachere Flächen ohne Schatten
-        - Neutrale Platzhalter mit Initialen statt bunter Verläufe
-        - Zufallsalben mit unscharfem Cover als Hintergrund
-
-        NEU in v1.4.9:
-        - 🐛 Knöpfe oben ragen am Handy nicht mehr über den Rand
-        - "CSV importieren" ist jetzt im Optionen-Menü
-        - Albumtitel zweizeilig, Genre ändern über ✎ auf dem Cover
-        - Besser lesbare Zahlen (Statistik, Anzahl pro Genre/Kategorie)
-        - Zufallsalben oben neu würfeln
-
-        NEU in v1.4.8:
-        - 🗂️ Kategorie pro Genre wählbar (im Genre-Dialog), z. B. "Hard bop" → Traditional & Roots
-        - Gilt für alle Alben mit diesem Genre, bleibt bei Import und im Backup erhalten
-
-        NEU in v1.4.7:
-        - ✎ Genre von Hand ändern: Tipp auf das Genre-Schild eines Albums
-        - Gilt für alle Alben des Künstlers, bleibt bei CSV-Import und Neuladen erhalten
-        - Korrekturen sind im Backup enthalten
-
-        NEU in v1.4.6:
-        - 🐛 Zufall pro Kategorie nimmt nur noch Alben dieser Kategorie (auch "Other")
-        - 🐛 "Neue CSV laden" löscht die Sammlung erst, wenn der neue Import fertig ist
-        - ⚡ CSV-Import lädt nur neue Alben (und fehlende Genres/Cover) von Last.fm
-        - 🛡️ Last.fm gedrosselt, mit automatischer Wiederholung bei Fehlern
-        - ✅ Rückmeldung nach "Backup erstellen"
-        - 🧹 Ungenutzten Code entfernt
-
-        NEU in v1.4.5:
-        - 🧹 PWA-Code entfernt (Manifest, Service Worker, Install-Prompt)
-        - 🧹 Netlify-Reste entfernt (package.json, Deployment-Anleitung)
-
-        NEU in v1.4.4:
-        - 🔧 CSV-Parsing-Fix: Unterstützt jetzt Tidal Export Format!
-        - ✅ Flexible Spaltennamen: "Album", "Artist name", "Tidal - id"
-        - 🎯 Zero-Config: Tidal CSV funktioniert ohne Änderungen
-        - 🐛 Regression-Fix: Tidal öffnet wieder Alben statt Suche
-        
-        NEU in v1.4.3:
-        - 🎲 Random-Alben-Fix: Korrekte uniforme Zufallsauswahl
-        - ❌ Bias entfernt: Alle Alben haben jetzt gleiche Chance
-        - ⚡ Performance: 1000x schneller (direkte Auswahl statt Shuffle)
-        - 🐛 Bug gefunden durch User-Feedback!
-        
-        NEU in v1.4.2:
-        - 🧹 Code-Optimierung: 43 Zeilen entfernt (~1.5% kleiner)
-        - ❌ Ungenutztes CSS entfernt (settings-btn)
-        - ❌ Redundante console.logs entfernt (von 34 auf 15 reduziert)
-        - ❌ Unnötige !important Flags entfernt
-        - ✨ Saubererer, wartbarer Code
-        
-        NEU in v1.4.1:
-        - 🔄 Menü-Konsolidierung: Backup & Einstellungen in einem "Optionen" Dropdown
-        - 📱 Touch Events Fix: Drag & Drop funktioniert jetzt in Firefox/Android
-        - ✨ Nur 2 Buttons: Besseres Layout auf kleinen Screens
-        
-        NEU in v1.4.0:
-        - ⚙️ Einstellungen-Seite mit Kategorie-Sortierung
-        - Drag & Drop: Hauptkategorien umsortieren
-        - Persistierung der Kategorie-Reihenfolge in IndexedDB
-        - Versionsnummer im Footer auf allen Seiten
-        
-        NEU in v1.3.2.3:
-        - Mobile Polish: Random Alben kleiner (max 100px)
-        - Mobile Polish: Akkordions kompakter (kleinere Schrift, weniger Padding)
-        - Mobile Polish: Text-Umbrüche verhindert (nowrap)
-        - Mobile Polish: Abstände reduziert (10px statt 16px)
-        
-        NEU in v1.3.2.2:
-        - Mobile Layout Fix: Buttons horizontal aligned
-        - Mobile Layout Fix: Random Alben gleich groß
-        - Mobile Layout Fix: Album-Grid immer 2 Spalten
-        
-        NEU in v1.3.2.1:
-        - Storage Persistence API (fragt um Erlaubnis, Daten dauerhaft zu speichern)
-        - Hilft gegen automatisches Löschen in Brave & anderen Privacy-Browsern
-        
-        NEU in v1.3.2:
-        - IndexedDB statt localStorage (robuster, persistenter)
-        - Automatisches Laden aus IndexedDB
-        - JSON Import füllt IndexedDB automatisch
-
-    -->
+    <!-- Record Shelf, eine Datei für GitHub Pages. Versionen und Änderungen: README.md -->
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
 :root {
@@ -445,30 +314,6 @@
             transform: translateY(-2px);
         }
 
-        .export-btn, .import-btn {
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            border: 1px solid var(--border);
-            padding: 14px 32px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .export-btn:hover {
-            background: rgba(107, 207, 143, 0.1);
-            border-color: rgba(107, 207, 143, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .import-btn:hover {
-            background: rgba(100, 150, 255, 0.1);
-            border-color: rgba(100, 150, 255, 0.5);
-            transform: translateY(-2px);
-        }
-
         /* Dropdown Menu for Backup */
         .backup-dropdown {
             position: relative;
@@ -718,11 +563,6 @@
         }
 
         @media (max-width: 768px) {
-            .settings-btn {
-                padding: 12px 16px;
-                font-size: 0.9rem;
-            }
-
             .settings-container {
                 padding: 16px;
             }
@@ -754,6 +594,10 @@
             flex: 0 0 calc(33.333% - 8px);
             cursor: pointer;
             transition: transform 0.2s ease;
+        }
+
+        .random-album-item:hover {
+            transform: translateY(-4px);
         }
 
         .random-album-cover {
@@ -1403,7 +1247,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script>
-        const APP_VERSION = '1.8.3';
+        const APP_VERSION = '1.8.4';
 
         class AlbumLibraryApp {
             constructor() {
@@ -1814,17 +1658,16 @@
                     
                     store.put(data);
                     
-                    return new Promise((resolve, reject) => {
-                        transaction.oncomplete = () => {
-                            resolve();
-                        };
-                        transaction.onerror = () => {
-                            console.error('Fehler beim Speichern in IndexedDB:', transaction.error);
-                            reject(transaction.error);
-                        };
+                    await new Promise((resolve, reject) => {
+                        transaction.oncomplete = resolve;
+                        transaction.onerror = transaction.onabort = () => reject(transaction.error);
                     });
+                    return true;
                 } catch (error) {
+                    // Never report success when nothing was stored
                     console.error('Fehler beim Speichern in IndexedDB:', error);
+                    alert('Speichern fehlgeschlagen: Der Browser hat die Daten nicht gespeichert.\n' + (error?.message || ''));
+                    return false;
                 }
             }
 
@@ -1894,8 +1737,8 @@ Abbey Road,The Beatles</code>
                                     <strong>Optional:</strong> tidal_id Spalte für direktes Öffnen
                                 </p>
                                 <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.7;">
-                                    Alben, die schon in der Sammlung sind, behalten Genre und Cover.
-                                    Nur neue Alben werden bei Last.fm nachgeschlagen.
+                                    Die Datei ersetzt die Sammlung: Alben, die schon da sind, behalten Genre und Cover,
+                                    Alben, die fehlen, werden entfernt (mit Rückfrage).
                                 </p>
                             </div>
                         </div>
@@ -2128,7 +1971,7 @@ Abbey Road,The Beatles</code>
             }
 
             handleFile(file) {
-                if (!file.name.endsWith('.csv')) {
+                if (!file.name.toLowerCase().endsWith('.csv')) {
                     this.showError('Bitte wähle eine CSV-Datei aus.');
                     return;
                 }
@@ -2139,7 +1982,7 @@ Abbey Road,The Beatles</code>
                     header: true,
                     skipEmptyLines: true,
                     complete: (results) => {
-                        this.processCSV(results.data);
+                        this.processCSV(results.data, results.meta.fields || []);
                     },
                     error: (error) => {
                         this.showError('Fehler beim Lesen der CSV: ' + error.message);
@@ -2147,7 +1990,7 @@ Abbey Road,The Beatles</code>
                 });
             }
 
-            processCSV(data) {
+            processCSV(data, fields) {
                 if (data.length === 0) {
                     this.showError('Die CSV-Datei ist leer.');
                     return;
@@ -2163,12 +2006,10 @@ Abbey Road,The Beatles</code>
                     return null;
                 };
 
-                // Check for required columns (flexible matching)
-                const firstRow = data[0];
-                const albumValue = getColumnValue(firstRow, 'Album', 'album', 'ALBUM');
-                const artistValue = getColumnValue(firstRow, 'Artist name', 'Artist', 'artist', 'ARTIST', 'Artist Name');
-                
-                if (!albumValue || !artistValue) {
+                // Check the header row for the required columns (not the first row's values)
+                const hasAlbum = ['Album', 'album', 'ALBUM'].some(name => fields.includes(name));
+                const hasArtist = ['Artist name', 'Artist', 'artist', 'ARTIST', 'Artist Name'].some(name => fields.includes(name));
+                if (!hasAlbum || !hasArtist) {
                     this.showError('Die CSV muss Album- und Künstler-Spalten enthalten.');
                     return;
                 }
@@ -2188,7 +2029,7 @@ Abbey Road,The Beatles</code>
                     const tidalUrl = getColumnValue(row, 'Tidal - url', 'Tidal-url', 'tidal_url', 'tidal-url', 'Tidal_url', 'TIDAL_URL', 'tidalUrl', 'TidalUrl');
                     
                     if (tidalId) {
-                        album.tidalId = tidalId;
+                        album.tidalId = String(tidalId).replace(/\D/g, '') || undefined; // ids are numeric; anything else could break the page
                     } else if (tidalUrl) {
                         // Extract ID from URL like https://tidal.com/album/123456
                         const match = tidalUrl.match(/album[\/:](\d+)/);
@@ -2212,6 +2053,17 @@ Abbey Road,The Beatles</code>
                     }
                 });
                 this.applyGenreOverrides(imported);
+
+                // The file replaces the collection: say what drops out before anything changes
+                const importedKeys = new Set(imported.map(albumKey));
+                const dropped = this.albums.filter(a => !importedKeys.has(albumKey(a))).length;
+                const added = imported.filter(a => !known.has(albumKey(a))).length;
+                if (dropped > 0 && !confirm(
+                    `Die Datei enthält ${imported.length} Alben, davon ${added} neu.\n` +
+                    `${dropped} Alben deiner Sammlung stehen nicht in der Datei und werden entfernt.\n\nFortfahren?`)) {
+                    this.renderAlbumsByGenre();
+                    return;
+                }
 
                 this.showLoading('Lade Genres und Cover...');
                 this.loadAllAlbumData(imported);
@@ -2287,7 +2139,7 @@ Abbey Road,The Beatles</code>
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
 
-                localStorage.setItem('lastBackupDate', new Date().toISOString());
+                try { localStorage.setItem('lastBackupDate', new Date().toISOString()); } catch (error) { /* storage blocked: only the menu note is missing */ }
             }
 
             autoExportBackup() {
@@ -2309,42 +2161,25 @@ Abbey Road,The Beatles</code>
                 setTimeout(() => toast.remove(), 2400);
             }
 
-            getLastBackupInfo(compact = false) {
-                const lastBackup = localStorage.getItem('lastBackupDate');
-                if (!lastBackup) {
-                    return compact 
-                        ? `<span style="opacity: 0.5;">Noch kein Backup</span>`
-                        : `<div style="text-align: center; margin-bottom: 20px; color: rgba(255,255,255,0.5); font-size: 0.85rem;">
-                            💡 Tipp: Erstelle regelmäßig Backups
-                          </div>`;
-                }
+            // Short note for the options menu: when was the last backup?
+            getLastBackupInfo() {
+                let lastBackup = null;
+                try { lastBackup = localStorage.getItem('lastBackupDate'); } catch (error) { /* storage blocked */ }
+                if (!lastBackup) return `<span style="opacity: 0.5;">Noch kein Backup</span>`;
 
-                const date = new Date(lastBackup);
-                const now = new Date();
-                const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
-                
+                const diffDays = Math.floor((Date.now() - new Date(lastBackup)) / (1000 * 60 * 60 * 24));
                 let timeText;
-                if (diffDays === 0) {
-                    timeText = 'heute';
-                } else if (diffDays === 1) {
-                    timeText = 'gestern';
-                } else if (diffDays < 7) {
-                    timeText = `vor ${diffDays} Tagen`;
-                } else if (diffDays < 30) {
+                if (diffDays === 0) timeText = 'heute';
+                else if (diffDays === 1) timeText = 'gestern';
+                else if (diffDays < 7) timeText = `vor ${diffDays} Tagen`;
+                else if (diffDays < 30) {
                     const weeks = Math.floor(diffDays / 7);
                     timeText = `vor ${weeks} Woche${weeks > 1 ? 'n' : ''}`;
                 } else {
                     const months = Math.floor(diffDays / 30);
                     timeText = `vor ${months} Monat${months > 1 ? 'en' : ''}`;
                 }
-
-                const emoji = diffDays > 30 ? '⚠️' : '✅';
-                
-                return compact
-                    ? `${emoji} Letztes: ${timeText}`
-                    : `<div style="text-align: center; margin-bottom: 20px; color: rgba(255,255,255,0.6); font-size: 0.85rem;">
-                        ${emoji} Letztes Backup: ${timeText}
-                      </div>`;
+                return `${diffDays > 30 ? '⚠️' : '✅'} Letztes: ${timeText}`;
             }
 
             toggleBackupMenu(event) {
@@ -2427,8 +2262,6 @@ Abbey Road,The Beatles</code>
                     if (!storedName.has(key)) storedName.set(key, genre);
                 });
                 const isBig = genre => (counts.get(this.normalizeGenre(genre)) || 0) >= this.minGenreSize;
-                const manual = new Set([...Object.values(this.genreOverrides), ...Object.values(this.albumGenreOverrides)]
-                    .map(g => this.normalizeGenre(g)));
 
                 // Shelf names use one spelling per genre ("R&b" and "R&B" share a shelf)
                 const target = genre => {
@@ -2457,10 +2290,11 @@ Abbey Road,The Beatles</code>
                 this.albums.forEach(album => {
                     const genre = album.genre || 'Unknown';
                     const key = this.normalizeGenre(genre);
-                    const cacheKey = `${this.artistKey(album.artist)}|${key}`;
+                    const byHand = this.hasGenreOverride(album);
+                    const cacheKey = `${this.artistKey(album.artist)}|${key}|${byHand}`;
                     if (!perArtist.has(cacheKey)) {
                         const category = this.getMainCategory(genre);
-                        const keep = this.minGenreSize <= 1 || isBig(genre) || manual.has(key) || key === 'unknown';
+                        const keep = this.minGenreSize <= 1 || isBig(genre) || byHand || key === 'unknown';
                         perArtist.set(cacheKey, keep ? { shelf: this.displayGenre(genre), category } : findBigger(album, genre, category));
                     }
                     result.set(album, perArtist.get(cacheKey));
@@ -2553,7 +2387,7 @@ Abbey Road,The Beatles</code>
                                     </div>
                                 </button>
                                 <div class="menu-info">
-                                    ${this.getLastBackupInfo(true)}
+                                    ${this.getLastBackupInfo()}
                                 </div>
                             </div>
                         </div>
@@ -2678,31 +2512,16 @@ Abbey Road,The Beatles</code>
                 return `
                     <div class="random-hero" style="--hero-bg: url('${randomAlbums[0].coverUrl}')">
                         <div class="random-albums-container">
-                            ${randomAlbums.map(album => {
-                                // Build Tidal links same way as renderAlbumCard
-                                let tidalDeepLink, tidalWebLink;
-                                if (album.tidalId) {
-                                    tidalDeepLink = `tidal://play/album/${album.tidalId}`;
-                                    tidalWebLink = `https://listen.tidal.com/album/${album.tidalId}`;
-                                } else {
-                                    const searchQuery = encodeURIComponent(`${album.artist} ${album.album}`);
-                                    tidalDeepLink = `tidal://search?q=${searchQuery}`;
-                                    tidalWebLink = `https://listen.tidal.com/search?q=${searchQuery}`;
-                                }
-                                
-                                return `
-                                    <div class="random-album-item" 
-                                         onclick="app.openInTidal('${tidalDeepLink.replace(/'/g, "\\'")}', '${tidalWebLink.replace(/'/g, "\\'")}', ${!!album.tidalId}, '${album.tidalId || ''}')"
-                                         onmouseover="this.style.transform='translateY(-4px)'" 
-                                         onmouseout="this.style.transform='translateY(0)'">
+                            ${randomAlbums.map(album => `
+                                    <div class="random-album-item" ${this.albumDataAttrs(album)}
+                                         onclick="app.openInTidal(app.findAlbum(this.dataset))">
                                         <img src="${album.coverUrl}" 
                                              alt="${this.escapeHtml(album.album)}" 
                                              class="random-album-cover">
                                         <div class="random-album-title">${this.escapeHtml(album.album)}</div>
                                         <div class="random-album-artist">${this.escapeHtml(album.artist)}</div>
                                     </div>
-                                `;
-                            }).join('')}
+                            `).join('')}
                         </div>
                         <div class="random-reroll">
                             <button class="shuffle-btn" onclick="app.rerollRandomAlbums()" title="Andere Zufallsalben" aria-label="Andere Zufallsalben">
@@ -2781,17 +2600,7 @@ Abbey Road,The Beatles</code>
                     alert(emptyMessage);
                     return;
                 }
-                const album = albums[Math.floor(Math.random() * albums.length)];
-                let tidalDeepLink, tidalWebLink;
-                if (album.tidalId) {
-                    tidalDeepLink = `tidal://play/album/${album.tidalId}`;
-                    tidalWebLink = `https://listen.tidal.com/album/${album.tidalId}`;
-                } else {
-                    const searchQuery = encodeURIComponent(`${album.artist} ${album.album}`);
-                    tidalDeepLink = `tidal://search?q=${searchQuery}`;
-                    tidalWebLink = `https://listen.tidal.com/search?q=${searchQuery}`;
-                }
-                this.openInTidal(tidalDeepLink, tidalWebLink, !!album.tidalId, album.tidalId || '');
+                this.openInTidal(albums[Math.floor(Math.random() * albums.length)]);
             }
 
             // Same assignment as the view (shelfAssignments is set by renderAlbumsByGenre)
@@ -2902,72 +2711,44 @@ Abbey Road,The Beatles</code>
                 Object.assign(this.albumGenreOverrides, albumGenres);
                 Object.assign(this.categoryOverrides, categories);
                 this.applyGenreOverrides(this.albums);
-                await this.saveToIndexedDB();
+                if (!await this.saveToIndexedDB()) return;
                 this.renderAlbumsByGenre();
                 this.showToast(`✅ ${count} Korrekturen übernommen (${matching} Alben)`);
             }
 
-            openInTidal(deepLink, webLink, hasTidalId, tidalId) {
-                
-                if (hasTidalId) {
-                    // Try to detect if app opens
-                    let appOpened = false;
-                    
-                    const handleVisibilityChange = () => {
-                        if (document.hidden) {
-                            appOpened = true;
-                        }
-                    };
-                    
-                    const handleBlur = () => {
-                        appOpened = true;
-                    };
-                    
-                    document.addEventListener('visibilitychange', handleVisibilityChange);
-                    window.addEventListener('blur', handleBlur);
-                    
-                    // Try play deep link for mobile app
-                    const playLink = `tidal://play/album/${tidalId}`;
-                    window.location.href = playLink;
-                    
-                    // Check after 2 seconds if app opened
-                    setTimeout(() => {
-                        document.removeEventListener('visibilitychange', handleVisibilityChange);
-                        window.removeEventListener('blur', handleBlur);
-                        
-                        if (!appOpened) {
-                            console.log('App nicht installiert, öffne Web Player');
-                            window.open(webLink, '_blank');
-                        } else {
-                            console.log('App geöffnet, kein Web Player nötig');
-                        }
-                    }, 2000);
-                } else {
-                    // No Tidal ID - open search in both app and web
-                    let appOpened = false;
-                    
-                    const handleVisibilityChange = () => {
-                        if (document.hidden) appOpened = true;
-                    };
-                    
-                    const handleBlur = () => {
-                        appOpened = true;
-                    };
-                    
-                    document.addEventListener('visibilitychange', handleVisibilityChange);
-                    window.addEventListener('blur', handleBlur);
-                    
-                    window.location.href = deepLink;
-                    
-                    setTimeout(() => {
-                        document.removeEventListener('visibilitychange', handleVisibilityChange);
-                        window.removeEventListener('blur', handleBlur);
-                        
-                        if (!appOpened) {
-                            window.open(webLink, '_blank');
-                        }
-                    }, 1500);
+            // Album played via the Tidal app; album page or search in the web player as fallback
+            tidalLinks(album) {
+                if (album.tidalId) {
+                    return { app: `tidal://play/album/${album.tidalId}`, web: `https://listen.tidal.com/album/${album.tidalId}` };
                 }
+                const query = encodeURIComponent(`${album.artist} ${album.album}`);
+                return { app: `tidal://search?q=${query}`, web: `https://listen.tidal.com/search?q=${query}` };
+            }
+
+            // Cards carry artist and album as data attributes instead of code in onclick
+            albumDataAttrs(album) {
+                return `data-artist="${this.escapeAttr(album.artist || '')}" data-album="${this.escapeAttr(album.album || '')}"`;
+            }
+
+            findAlbum({ artist, album }) {
+                return this.albums.find(a => (a.artist || '') === artist && (a.album || '') === album);
+            }
+
+            // Tries the app; if the page is still in front after 2 s, the app is missing: open the web player
+            openInTidal(album) {
+                if (!album) return;
+                const links = this.tidalLinks(album);
+                let appOpened = false;
+                const onBlur = () => { appOpened = true; };
+                const onVisibility = () => { if (document.hidden) appOpened = true; };
+                document.addEventListener('visibilitychange', onVisibility);
+                window.addEventListener('blur', onBlur);
+                window.location.href = links.app;
+                setTimeout(() => {
+                    document.removeEventListener('visibilitychange', onVisibility);
+                    window.removeEventListener('blur', onBlur);
+                    if (!appOpened) window.open(links.web, '_blank');
+                }, 2000);
             }
 
             renderAlbumCard(album, shelf) {
@@ -2977,23 +2758,11 @@ Abbey Road,The Beatles</code>
                     ? `<img class="album-cover" src="${album.coverUrl}" alt="${this.escapeAttr(album.album || 'Unknown Album')}" loading="lazy">`
                     : `<div class="album-cover album-cover-placeholder">${this.escapeHtml(initials)}</div>`;
 
-                // Use Tidal ID if available, otherwise fall back to search
-                let tidalDeepLink, tidalWebLink;
-                if (album.tidalId) {
-                    // Try play action first, fallback to regular album link
-                    tidalDeepLink = `tidal://play/album/${album.tidalId}`;
-                    tidalWebLink = `https://listen.tidal.com/album/${album.tidalId}`;
-                } else {
-                    const searchQuery = encodeURIComponent(`${album.artist} ${album.album}`);
-                    tidalDeepLink = `tidal://search?q=${searchQuery}`;
-                    tidalWebLink = `https://listen.tidal.com/search?q=${searchQuery}`;
-                }
-
                 return `
-                    <div class="album-card" onclick="app.openInTidal('${tidalDeepLink.replace(/'/g, "\\'")}', '${tidalWebLink.replace(/'/g, "\\'")}', ${!!album.tidalId}, '${album.tidalId || ''}')">
+                    <div class="album-card" ${this.albumDataAttrs(album)} onclick="app.openInTidal(app.findAlbum(this.dataset))">
                         ${cover}
-                        <button class="album-edit-btn" data-artist="${this.escapeAttr(album.artist || '')}"
-                                onclick="event.stopPropagation(); app.showGenreDialog(this.dataset.artist)"
+                        <button class="album-edit-btn"
+                                onclick="event.stopPropagation(); app.showGenreDialog(this.parentElement.dataset.artist, this.parentElement.dataset.album)"
                                 title="Genre ändern" aria-label="Genre ändern">✎</button>
                         <div class="album-info">
                             <div class="album-title">${this.escapeHtml(album.album || 'Unknown Album')}</div>
@@ -3180,7 +2949,7 @@ Abbey Road,The Beatles</code>
                 await this.resolveWithAlbumTags(this.albums, true);
 
                 this.applyGenreOverrides(this.albums);
-                await this.saveToIndexedDB();
+                if (!await this.saveToIndexedDB()) return;
                 this.renderAlbumsByGenre();
                 const withoutCategory = this.albums.filter(album => this.isOther(album.genre)).length;
                 this.showToast(withoutCategory
@@ -3232,11 +3001,16 @@ Abbey Road,The Beatles</code>
                 return this.escapeHtml(text).replace(/"/g, '&quot;');
             }
 
-            showGenreDialog(artist) {
+            showGenreDialog(artist, albumTitle) {
                 const key = this.artistKey(artist);
                 const artistAlbums = this.albums.filter(a => this.artistKey(a.artist) === key);
-                const current = artistAlbums[0]?.genre || 'Unknown';
-                const hasOverride = artistAlbums.some(album => this.hasGenreOverride(album));
+                // Samplers and albums with their own genre are edited one album at a time
+                const album = artistAlbums.find(a => a.album === albumTitle);
+                const albumOnly = !!album && (key === 'various artists' || !!this.albumGenreOverrides[this.albumKey(album)]);
+                const current = (albumOnly ? album.genre : artistAlbums[0]?.genre) || 'Unknown';
+                const hasOverride = albumOnly
+                    ? !!this.albumGenreOverrides[this.albumKey(album)]
+                    : artistAlbums.some(a => this.hasGenreOverride(a));
                 const genres = [...new Set(this.albums.map(a => a.genre).filter(Boolean))]
                     .sort((a, b) => a.localeCompare(b, 'de'));
 
@@ -3244,9 +3018,10 @@ Abbey Road,The Beatles</code>
                 overlay.className = 'genre-dialog-overlay';
                 overlay.innerHTML = `
                     <div class="genre-dialog">
-                        <h2>Genre für ${this.escapeHtml(artist)}</h2>
-                        <p>Gilt für ${artistAlbums.length === 1 ? 'alle Alben' : `alle ${artistAlbums.length} Alben`} dieses Künstlers,
-                           auch künftige, und bleibt bei jedem Import erhalten.</p>
+                        <h2>Genre für ${this.escapeHtml(albumOnly ? album.album : artist)}</h2>
+                        <p>${albumOnly ? 'Gilt nur für dieses Album'
+                            : `Gilt für ${artistAlbums.length === 1 ? 'alle Alben' : `alle ${artistAlbums.length} Alben`} dieses Künstlers, auch künftige,`}
+                           und bleibt bei jedem Import erhalten.</p>
                         <label for="genreSelect">Vorhandenes Genre</label>
                         <select id="genreSelect">
                             ${genres.map(g => `<option value="${this.escapeAttr(g)}" ${g === current ? 'selected' : ''}>${this.escapeHtml(g)}</option>`).join('')}
@@ -3303,47 +3078,57 @@ Abbey Road,The Beatles</code>
                         const genre = chosenGenre();
                         const category = categorySelect.value;
                         close();
-                        if (genre) await this.setGenreOverride(artist, genre, category);
+                        if (genre) await this.setGenreOverride(artist, genre, category, albumOnly ? album : null);
                     }
                     if (action === 'reset') {
                         close();
-                        await this.setGenreOverride(artist, null);
+                        await this.setGenreOverride(artist, null, null, albumOnly ? album : null);
                     }
                 });
             }
 
-            async setGenreOverride(artist, genre, category) {
-                const key = this.artistKey(artist);
-                const currentGenre = this.albums.find(a => this.artistKey(a.artist) === key)?.genre;
-                // A choice for the artist replaces album-level choices of this artist
+            // A choice for the artist (or resetting it) replaces album-level choices of this artist
+            setArtistGenreOverride(key, genre) {
+                if (genre) this.genreOverrides[key] = genre;
+                else delete this.genreOverrides[key];
                 Object.keys(this.albumGenreOverrides)
                     .filter(albumKey => albumKey.startsWith(`${key}|`))
                     .forEach(albumKey => delete this.albumGenreOverrides[albumKey]);
+            }
+
+            // album given: the choice is for this one album only (samplers)
+            async setGenreOverride(artist, genre, category, album = null) {
+                const key = this.artistKey(artist);
+                const targets = album ? [album] : this.albums.filter(a => this.artistKey(a.artist) === key);
                 if (genre) {
-                    // Only pin the artist's genre if it actually changes
-                    if (genre !== currentGenre) this.genreOverrides[key] = genre;
+                    // Only pin the genre if it actually changes (a category-only change pins nothing)
+                    if (genre !== targets[0]?.genre) {
+                        if (album) this.albumGenreOverrides[this.albumKey(album)] = genre;
+                        else this.setArtistGenreOverride(key, genre);
+                    }
                     if (category === 'auto') delete this.categoryOverrides[this.normalizeGenre(genre)];
                     else if (category) this.categoryOverrides[this.normalizeGenre(genre)] = category;
+                } else if (album) {
+                    // Back to the artist's or Last.fm's genre for this album
+                    delete this.albumGenreOverrides[this.albumKey(album)];
+                    genre = this.genreOverrides[key] || this.genreFromStoredTags(album) || 'Unknown';
                 } else {
-                    // Back to the Last.fm genre
-                    delete this.genreOverrides[key];
+                    this.setArtistGenreOverride(key, null);
                     genre = await this.fetchGenreFromLastFM(artist) || 'Unknown';
                 }
-                this.albums.forEach(album => {
-                    if (this.artistKey(album.artist) === key) album.genre = genre;
-                });
-                await this.saveToIndexedDB();
+                targets.forEach(a => { a.genre = genre; });
+                if (!await this.saveToIndexedDB()) return;
 
                 // Re-render; open the new genre and its category so the album stays visible
                 const ui = this.loadUiState();
                 this.storeUiState({
                     categories: [...new Set([...ui.categories, this.getMainCategory(genre)])],
-                    genres: [...new Set([...ui.genres, genre])]
+                    genres: [...new Set([...ui.genres, this.displayGenre(genre)])]
                 });
                 const scrollY = window.scrollY;
                 this.renderAlbumsByGenre();
                 window.scrollTo(0, scrollY);
-                this.showToast(`✅ ${artist}: ${genre} → ${this.categoryLabel(this.getMainCategory(genre))}`);
+                this.showToast(`✅ ${album ? album.album : artist}: ${genre} → ${this.categoryLabel(this.getMainCategory(genre))}`);
             }
 
             sleep(ms) {
