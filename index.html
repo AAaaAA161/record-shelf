@@ -1178,7 +1178,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script>
-        const APP_VERSION = '1.9.0';
+        const APP_VERSION = '1.9.1';
 
         class AlbumLibraryApp {
             constructor() {
@@ -2687,6 +2687,12 @@ Abbey Road,The Beatles</code>
             openInTidal(album) {
                 if (!album) return;
                 const links = this.tidalLinks(album);
+                // Android: Chrome picks app or web itself, so Tidal gets exactly one command
+                if (/Android/i.test(navigator.userAgent)) {
+                    const path = links.app.replace('tidal://', '');
+                    window.location.href = `intent://${path}#Intent;scheme=tidal;package=com.aspiro.tidal;S.browser_fallback_url=${encodeURIComponent(links.web)};end`;
+                    return;
+                }
                 let appOpened = false;
                 const onBlur = () => { appOpened = true; };
                 const onVisibility = () => { if (document.hidden) appOpened = true; };
